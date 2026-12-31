@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a group on SplitCircle</title>
+<meta name="description" content="You have been invited to split expenses on SplitCircle.">
+<meta name="robots" content="noindex">
+<style>
+  :root { --navy:#101233; --navy2:#1F2256; --gold:#C9A54C; --gold2:#E8D08F; --ivory:#FAF7F0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ivory);
+    background:radial-gradient(circle at 50% 25%, var(--navy2), #0B0C24 75%); }
+  main { width:100%; max-width:420px; text-align:center; }
+  svg { width:96px; height:96px; }
+  h1 { font-family:Georgia,"Times New Roman",serif; font-size:34px; margin:22px 0 8px; }
+  p { color:rgba(250,247,240,.75); line-height:1.5; }
+  .code { margin:26px 0 6px; font-family:Georgia,serif; font-size:34px; letter-spacing:8px; color:var(--gold2);
+    border:1px solid rgba(201,165,76,.55); border-radius:18px; padding:16px 10px; }
+  .hint { font-size:13px; }
+  a.btn { display:block; margin-top:22px; padding:16px; border-radius:16px; font-weight:700; text-decoration:none; font-size:16px; }
+  .primary { background:var(--gold); color:#0B0C24; }
+  .secondary { border:1px solid rgba(250,247,240,.35); color:var(--ivory); margin-top:12px !important; }
+  footer { margin-top:28px; font-size:12px; color:rgba(250,247,240,.5); }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8D08F"/><stop offset=".5" stop-color="#C9A54C"/><stop offset="1" stop-color="#8F6E26"/>
+    </linearGradient></defs>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="url(#g)" stroke-width="7.5"/>
+    <line x1="29.6" y1="70.4" x2="70.4" y2="29.6" stroke="url(#g)" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="35.6" cy="35.6" r="5.5" fill="url(#g)"/><circle cx="64.4" cy="64.4" r="5.5" fill="url(#g)"/>
+  </svg>
+  <h1>You're invited</h1>
+  <p>Join the group on SplitCircle to share expenses and see who owes what.</p>
+  <div class="code" id="code">— — — —</div>
+  <p class="hint">Invite code</p>
+  <a class="btn primary" id="open" href="#">Open in SplitCircle</a>
+  <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.dev.splitcircle">Get SplitCircle on Google Play</a>
+  <p class="hint" style="margin-top:18px">Already installed? Open the app, tap <strong>Join group</strong> and enter the code.</p>
+  <footer><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get('code') || '';
+    var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+    var el = document.getElementById('code');
+    var open = document.getElementById('open');
+    if (!code) { el.textContent = 'No code'; open.style.display = 'none'; return; }
+    el.textContent = code;
+    var store = 'https://play.google.com/store/apps/details?id=com.dev.splitcircle';
+    open.href = 'intent://join?code=' + code +
+      '#Intent;scheme=splitcircle;package=com.dev.splitcircle;S.browser_fallback_url=' +
+      encodeURIComponent(store) + ';end';
+  })();
+</script>
+</body>
+</html>
