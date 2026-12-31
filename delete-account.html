@@ -71,24 +71,17 @@
     <h2>Option 1 — In the app (fastest)</h2>
     <ol>
       <li>Open SplitCircle and sign in.</li>
-      <li>Go to <strong>Settings → Account → Delete account</strong>.</li>
+      <li>Go to <strong>Account → Delete account</strong>.</li>
       <li>Confirm. Your account and data are removed immediately.</li>
     </ol>
   </div>
 
   <div class="card">
-    <h2>Option 2 — Request from the web</h2>
-    <p class="note">Enter the email address on your SplitCircle account. We'll send a
-      confirmation link to that address — tap it to permanently delete your account.</p>
-    <div class="warn">This permanently deletes your profile and personal data and
-      <strong>cannot be undone</strong>. Expenses you added to shared groups remain
-      visible to other members for their records.</div>
-    <form id="form">
-      <label for="email">Account email</label>
-      <input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
-      <button id="btn" type="submit">Send deletion link</button>
-    </form>
-    <div id="status"></div>
+    <h2>Option 2 — Can't open the app?</h2>
+    <p>Email <a href="mailto:mahesh.selfdev@gmail.com?subject=Delete%20my%20SplitCircle%20account">mahesh.selfdev@gmail.com</a>
+      from the Google account you use with SplitCircle, with the subject
+      “Delete my SplitCircle account”. We will delete it within 30 days.</p>
+    <div class="warn">Deleting an account <strong>cannot be undone</strong>.</div>
   </div>
 
   <div class="card">
@@ -107,40 +100,5 @@
   <footer>SplitCircle · Split smart, stay connected</footer>
 </div>
 
-<script>
-  // Supabase project endpoint (anon/publishable key is safe to expose).
-  // If you change Supabase projects, update these two values.
-  var SUPABASE_URL = "https://osvthfilhkenyjowwpuo.supabase.co";
-  var SUPABASE_ANON = "sb_publishable_kqFVD8R547aSBLHIIC9y9w_AjmD8ViY";
-
-  var form = document.getElementById("form");
-  var btn = document.getElementById("btn");
-  var status = document.getElementById("status");
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = document.getElementById("email").value.trim();
-    btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
-    fetch(SUPABASE_URL + "/functions/v1/request-account-deletion", {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "apikey": SUPABASE_ANON,
-        "authorization": "Bearer " + SUPABASE_ANON
-      },
-      body: JSON.stringify({ email: email })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      status.className = "ok";
-      status.textContent = d.message ||
-        "If an account exists for that email, we've sent a confirmation link.";
-      form.reset();
-    }).catch(function () {
-      status.className = "err";
-      status.textContent = "Something went wrong. Please try again later.";
-    }).finally(function () {
-      btn.disabled = false; btn.textContent = "Send deletion link";
-    });
-  });
-</script>
 </body>
 </html>

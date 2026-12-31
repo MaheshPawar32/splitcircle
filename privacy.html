@@ -129,9 +129,9 @@
 
 <h3>1.1 Information you provide</h3>
 <ul>
-  <li><strong>Account data:</strong> name, email address, and the avatar colour you choose (when you sign up with email/password or Google Sign-In). We do not upload or store profile photos.</li>
+  <li><strong>Account data:</strong> name, email address, and the avatar colour you choose (when you sign in with Google). We do not upload or store profile photos.</li>
   <li><strong>Group &amp; expense data:</strong> group names, member lists, expense descriptions, categories, amounts, currencies, dates, split details, optional notes, and payments you record.</li>
-  <li><strong>Invitations:</strong> email addresses of people you invite to a group.</li>
+  <li><strong>Adding friends:</strong> an email address you type to find a friend who already uses SplitCircle. We do not send it any email.</li>
   <li><strong>Support requests:</strong> any information you send us by email.</li>
 </ul>
 
@@ -152,8 +152,7 @@
 <h2>2. How We Use Your Information</h2>
 <table>
   <tr><th>Purpose</th><th>Data used</th><th>Legal basis</th></tr>
-  <tr><td>Authenticate you and keep your account secure</td><td>Email, password hash, Supabase user ID, Google UID</td><td>Contract</td></tr>
-  <tr><td>Send account emails (verification, password reset, invitations)</td><td>Email address</td><td>Contract</td></tr>
+  <tr><td>Authenticate you and keep your account secure</td><td>Email, Google account ID, Supabase user ID</td><td>Contract</td></tr>
   <tr><td>Sync your groups &amp; expenses across devices</td><td>Group / expense / member records</td><td>Contract</td></tr>
   <tr><td>Send push notifications (new expense, invite, settlement)</td><td>FCM token, user UID</td><td>Legitimate interest</td></tr>
   <tr><td>Diagnose crashes &amp; improve stability</td><td>Crash logs (no PII), device model</td><td>Legitimate interest</td></tr>
@@ -165,7 +164,6 @@
 <p>We use the following sub-processors. Each has its own privacy policy:</p>
 <ul>
   <li><strong>Supabase</strong> (authentication, database &amp; realtime sync) — <a href="https://supabase.com/privacy">supabase.com/privacy</a></li>
-  <li><strong>Brevo</strong> (transactional email — verification, password reset, invitations) — <a href="https://www.brevo.com/legal/privacypolicy/">brevo.com/legal/privacypolicy</a></li>
   <li><strong>Google Firebase</strong> (Crashlytics, Cloud Messaging) — <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
   <li><strong>Google Sign-In</strong> — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
   <li><strong>Google AdMob</strong> (advertising) — <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
@@ -176,7 +174,7 @@
 <p>We share data only as follows:</p>
 <ul>
   <li><strong>With other group members:</strong> the expenses, balances, names, and avatars you add to a shared group are visible to every member of that group.</li>
-  <li><strong>With sub-processors:</strong> Supabase, Brevo, Firebase, AdMob — strictly to provide the service.</li>
+  <li><strong>With sub-processors:</strong> Supabase, Firebase, AdMob — strictly to provide the service.</li>
   <li><strong>For legal reasons:</strong> if required by valid law-enforcement request.</li>
 </ul>
 <p>We do <strong>not</strong> sell or rent your personal data.</p>
@@ -201,7 +199,7 @@
 <ul>
   <li>Access the personal data we hold about you.</li>
   <li>Correct inaccurate data (edit your profile in <em>Settings</em>).</li>
-  <li>Delete your account — use <em>Settings → Account → Delete account</em> inside the app (which permanently removes your login and personal details), or request deletion from the web at <a href="delete-account.html">our account-deletion page</a>.</li>
+  <li>Delete your account — use <em>Account → Delete account</em> inside the app (which permanently removes your login and personal details), or request deletion from the web at <a href="delete-account.html">our account-deletion page</a>.</li>
   <li>Export your data — use <em>Settings → Export data</em> inside the app.</li>
   <li>Withdraw consent for ads personalisation — via your device's ad settings.</li>
   <li>Lodge a complaint with your local data-protection authority.</li>
@@ -211,7 +209,7 @@
 <p>SplitCircle is rated <strong>PEGI 3 / Everyone</strong> but is intended for users aged <strong>13 and above</strong>. We do not knowingly collect data from children under 13. If you believe a child has provided us with personal data, contact us and we will delete it.</p>
 
 <h2>9. International Transfers</h2>
-<p>Your data may be processed on servers operated by Supabase, Brevo, and Google (Firebase) in the European Union, United States, or other regions. By using the App you consent to such transfers, which are protected by Standard Contractual Clauses where applicable.</p>
+<p>Your data may be processed on servers operated by Supabase and Google (Firebase) in the European Union, United States, or other regions. By using the App you consent to such transfers, which are protected by Standard Contractual Clauses where applicable.</p>
 
 <h2>10. Security</h2>
 <p>We use industry-standard safeguards: TLS in transit, encryption at rest (Firebase &amp; Supabase managed), restricted access keys, and ProGuard / R8 obfuscation in the release build. No method of transmission is 100% secure, but we work to protect your data.</p>
